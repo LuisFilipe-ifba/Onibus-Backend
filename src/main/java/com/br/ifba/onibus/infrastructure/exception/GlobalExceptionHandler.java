@@ -1,0 +1,43 @@
+package com.br.ifba.onibus.infrastructure.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    // Erros de regra de negócio -> 400
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ErrorResponse> handleBusinessException(
+            BusinessException ex, HttpServletRequest request) {
+
+        return montarResposta(HttpStatus.BAD_REQUEST, ex.getMessage(), request);// monta a resposta de erro com status 400 e a mensagem da exceção
+    }
+
+    // Qualquer erro inesperado -> 500
+    @ExceptionHandler(Exception.class) // captura qualquer exceção que não seja tratada por outros métodos de tratamento de exceção
+    public ResponseEntity<ErrorResponse> handleException(
+            Exception ex, HttpServletRequest request) {
+
+        return montarResposta(HttpStatus.INTERNAL_SERVER_ERROR,
+                "Erro interno no servidor.", request);
+    }
+
+    private ResponseEntity<ErrorResponse> montarResposta(
+            HttpStatus status, String mensagem, HttpServletRequest request) {
+
+        ErrorResponse body = new ErrorResponse(
+                status.value(),
+                status.getReasonPhrase(),
+                mensagem,
+                request.getRequestURI(),
+                LocalDateTime.now());
+
+        return ResponseEntity.status(status).body(body);
+    }
+}

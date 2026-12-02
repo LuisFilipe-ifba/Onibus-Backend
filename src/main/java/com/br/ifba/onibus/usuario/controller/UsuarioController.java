@@ -1,5 +1,8 @@
 package com.br.ifba.onibus.usuario.controller;
 
+import com.br.ifba.onibus.infrastructure.mapper.ObjectMapperUtil;
+import com.br.ifba.onibus.usuario.dto.UsuarioRequestDto;
+import com.br.ifba.onibus.usuario.dto.UsuarioResponseDto;
 import com.br.ifba.onibus.usuario.model.Usuario;
 import com.br.ifba.onibus.usuario.service.UsuarioServiceInterface;
 import lombok.RequiredArgsConstructor;
@@ -15,18 +18,20 @@ import java.util.List;
 public class UsuarioController implements UsuarioControllerInterface {
 
     private final UsuarioServiceInterface usuarioService;
+    private final ObjectMapperUtil mapper;
 
     @Override
     @PostMapping
-    public ResponseEntity<Usuario> cadastrarUsuario(@RequestBody Usuario usuario) {
+    public ResponseEntity<UsuarioResponseDto> cadastrarUsuario(@RequestBody UsuarioRequestDto dto) {
+        Usuario usuario = mapper.map(dto, Usuario.class);
         Usuario salvo = usuarioService.cadastrarUsuario(usuario);
-        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(mapper.map(salvo, UsuarioResponseDto.class));
     }
 
     @Override
     @GetMapping
-    public ResponseEntity<List<Usuario>> listarUsuario() {
-        return ResponseEntity.ok(usuarioService.listarUsuario());
+    public ResponseEntity<List<UsuarioResponseDto>> listarUsuario() {
+        return ResponseEntity.ok(mapper.mapAll(usuarioService.listarUsuario(), UsuarioResponseDto.class));
     }
 
     @Override
