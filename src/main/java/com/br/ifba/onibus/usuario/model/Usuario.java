@@ -15,7 +15,10 @@ import lombok.Setter;
 public class Usuario extends PersistenceEntity {
 
     private String nome;
+
     private String email;
+
     private String senha;
+
     private String cpf;
 }

@@ -5,6 +5,7 @@ import com.br.ifba.onibus.usuario.dto.UsuarioRequestDto;
 import com.br.ifba.onibus.usuario.dto.UsuarioResponseDto;
 import com.br.ifba.onibus.usuario.model.Usuario;
 import com.br.ifba.onibus.usuario.service.UsuarioServiceInterface;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class UsuarioController implements UsuarioControllerInterface {
 
     @Override
     @PostMapping
-    public ResponseEntity<UsuarioResponseDto> cadastrarUsuario(@RequestBody UsuarioRequestDto dto) {
+    public ResponseEntity<UsuarioResponseDto> cadastrarUsuario(@RequestBody @Valid UsuarioRequestDto dto) {
         Usuario usuario = mapper.map(dto, Usuario.class);
         Usuario salvo = usuarioService.cadastrarUsuario(usuario);
         return ResponseEntity.status(HttpStatus.CREATED).body(mapper.map(salvo, UsuarioResponseDto.class));

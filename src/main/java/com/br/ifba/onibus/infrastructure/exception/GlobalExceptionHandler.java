@@ -3,10 +3,12 @@ package com.br.ifba.onibus.infrastructure.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -39,5 +41,28 @@ public class GlobalExceptionHandler {
                 LocalDateTime.now());
 
         return ResponseEntity.status(status).body(body);
+    }
+
+    //usa o novo método handleValidation para capturar erros de validação de campos e retornar uma resposta personalizada com os detalhes dos campos que falharam na validação.
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ValidationErrorResponse> handleValidation(
+            MethodArgumentNotValidException ex, HttpServletRequest request) {
+
+        List<ValidationErrorResponse.CampoErro> campos = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(erro -> new ValidationErrorResponse.CampoErro(
+                        erro.getField(), erro.getDefaultMessage()))
+                .toList();
+
+        ValidationErrorResponse body = new ValidationErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                "Verifique o(s) campo(s) com erro.",
+                request.getRequestURI(),
+                LocalDateTime.now(),
+                campos);
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 }
