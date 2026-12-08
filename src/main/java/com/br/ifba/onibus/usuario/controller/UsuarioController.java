@@ -7,6 +7,9 @@ import com.br.ifba.onibus.usuario.model.Usuario;
 import com.br.ifba.onibus.usuario.service.UsuarioServiceInterface;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -31,8 +34,11 @@ public class UsuarioController implements UsuarioControllerInterface {
 
     @Override
     @GetMapping
-    public ResponseEntity<List<UsuarioResponseDto>> listarUsuario() {
-        return ResponseEntity.ok(mapper.mapAll(usuarioService.listarUsuario(), UsuarioResponseDto.class));
+    public ResponseEntity<Page<UsuarioResponseDto>> listarUsuario(@PageableDefault(size = 5, sort = "nome") Pageable pageable) {
+        Page<UsuarioResponseDto> pagina = usuarioService.listarUsuario(pageable)
+                .map(usuario -> mapper.map(usuario, UsuarioResponseDto.class));
+
+        return ResponseEntity.ok(pagina);
     }
 
     @Override

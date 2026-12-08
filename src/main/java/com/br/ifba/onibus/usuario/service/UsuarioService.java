@@ -4,6 +4,8 @@ import com.br.ifba.onibus.infrastructure.exception.BusinessException;
 import com.br.ifba.onibus.usuario.model.Usuario;
 import com.br.ifba.onibus.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,8 +25,8 @@ public class UsuarioService implements UsuarioServiceInterface {
 
     @Override
     @Transactional(readOnly = true)
-    public List<Usuario> listarUsuario() {
-        return usuarioRepository.findAll();
+    public Page<Usuario> listarUsuario(Pageable pageable) {
+        return usuarioRepository.findAll(pageable);
     }
 
     @Override
