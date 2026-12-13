@@ -1,8 +1,7 @@
 package com.br.ifba.onibus.usuario.model;
 
 import com.br.ifba.onibus.infrastructure.model.PersistenceEntity;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,4 +20,8 @@ public class Usuario extends PersistenceEntity {
     private String senha;
 
     private String cpf;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_usuario", nullable = false)
+    private TipoUsuario tipoUsuario;
 }

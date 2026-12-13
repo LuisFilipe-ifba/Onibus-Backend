@@ -1,5 +1,6 @@
 package com.br.ifba.onibus.usuario.dto;
 
+import com.br.ifba.onibus.usuario.model.TipoUsuario;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -34,4 +35,8 @@ public class UsuarioRequestDto {
     @NotBlank(message = "O CPF não pode ser vazio!")
     @Pattern(regexp = "\\d{11}", message = "O CPF deve conter exatamente 11 números!")
     private String cpf;
+
+    @JsonProperty("tipoUsuario")
+    @NotNull(message = "O tipo de usuário é obrigatório!")
+    private TipoUsuario tipoUsuario;
 }

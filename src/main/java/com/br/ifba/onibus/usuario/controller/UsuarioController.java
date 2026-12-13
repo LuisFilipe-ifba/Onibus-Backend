@@ -47,4 +47,16 @@ public class UsuarioController implements UsuarioControllerInterface {
         usuarioService.deletarUsuario(id);
         return ResponseEntity.noContent().build();
     }
+
+    @Override
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDto> editarUsuario(
+            @PathVariable Long id,
+            @RequestBody @Valid UsuarioRequestDto dto) {
+
+        Usuario dados = mapper.map(dto, Usuario.class);
+        Usuario atualizado = usuarioService.editarUsuario(id, dados);
+
+        return ResponseEntity.ok(mapper.map(atualizado, UsuarioResponseDto.class));
+    }
 }

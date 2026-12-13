@@ -16,4 +16,6 @@ public interface UsuarioControllerInterface {
     ResponseEntity<Page<UsuarioResponseDto>> listarUsuario(Pageable pageable);
 
     ResponseEntity<Void> deletarUsuario(Long id);
+
+    ResponseEntity<UsuarioResponseDto> editarUsuario(Long id, UsuarioRequestDto dto);
 }

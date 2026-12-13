@@ -13,4 +13,6 @@ public interface UsuarioServiceInterface {
     Page<Usuario> listarUsuario(Pageable pageable);
 
     void deletarUsuario(Long id);
+
+    Usuario editarUsuario(Long id, Usuario dados);
 }

@@ -37,4 +37,19 @@ public class UsuarioService implements UsuarioServiceInterface {
         }
         usuarioRepository.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public Usuario editarUsuario(Long id, Usuario dados) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Usuário não encontrado com id: " + id));
+
+        usuario.setNome(dados.getNome());
+        usuario.setEmail(dados.getEmail());
+        usuario.setCpf(dados.getCpf());
+        usuario.setSenha(dados.getSenha());
+        usuario.setTipoUsuario(dados.getTipoUsuario());
+
+        return usuarioRepository.save(usuario);
+    }
 }
