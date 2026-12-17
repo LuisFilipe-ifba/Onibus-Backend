@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class OnibusResponseDto {
 
-    private Long id;
+    //private Long id;
     private String placa;
     private String modelo;
     private int capacidade;

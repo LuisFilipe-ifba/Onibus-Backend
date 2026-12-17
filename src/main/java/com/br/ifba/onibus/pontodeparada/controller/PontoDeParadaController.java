@@ -2,6 +2,7 @@ package com.br.ifba.onibus.pontodeparada.controller;
 
 import com.br.ifba.onibus.infrastructure.mapper.ObjectMapperUtil;
 import com.br.ifba.onibus.pontodeparada.dto.PontoDeParadaDto;
+import com.br.ifba.onibus.pontodeparada.dto.PontoDeParadaResponseDto;
 import com.br.ifba.onibus.pontodeparada.model.PontoDeParada;
 import com.br.ifba.onibus.pontodeparada.service.PontoDeParadaServiceInterface;
 import jakarta.validation.Valid;
@@ -23,23 +24,23 @@ public class PontoDeParadaController implements PontoDeParadaControllerInterface
 
     @Override
     @PostMapping
-    public ResponseEntity<PontoDeParadaDto> cadastrarPontoDeParada(
+    public ResponseEntity<PontoDeParadaResponseDto> cadastrarPontoDeParada(
             @RequestBody @Valid PontoDeParadaDto dto) {
 
         PontoDeParada salvo = pontoDeParadaService
                 .cadastrarPontoDeParada(mapper.map(dto, PontoDeParada.class));
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(mapper.map(salvo, PontoDeParadaDto.class));
+                .body(mapper.map(salvo, PontoDeParadaResponseDto.class));
     }
 
     @Override
     @GetMapping
-    public ResponseEntity<Page<PontoDeParadaDto>> listarPontoDeParada(
+    public ResponseEntity<Page<PontoDeParadaResponseDto>> listarPontoDeParada(
             @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
 
-        Page<PontoDeParadaDto> pagina = pontoDeParadaService.listarPontoDeParada(pageable)
-                .map(ponto -> mapper.map(ponto, PontoDeParadaDto.class));
+        Page<PontoDeParadaResponseDto> pagina = pontoDeParadaService.listarPontoDeParada(pageable)
+                .map(ponto -> mapper.map(ponto, PontoDeParadaResponseDto.class));
 
         return ResponseEntity.ok(pagina);
     }
@@ -53,13 +54,13 @@ public class PontoDeParadaController implements PontoDeParadaControllerInterface
 
     @Override
     @PutMapping("/{id}")
-    public ResponseEntity<PontoDeParadaDto> editarPontoDeParada(
+    public ResponseEntity<PontoDeParadaResponseDto> editarPontoDeParada(
             @PathVariable Long id,
             @RequestBody @Valid PontoDeParadaDto dto) {
 
         PontoDeParada atualizado = pontoDeParadaService
                 .editarPontoDeParada(id, mapper.map(dto, PontoDeParada.class));
 
-        return ResponseEntity.ok(mapper.map(atualizado, PontoDeParadaDto.class));
+        return ResponseEntity.ok(mapper.map(atualizado, PontoDeParadaResponseDto.class));
     }
 }

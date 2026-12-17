@@ -1,6 +1,7 @@
 package com.br.ifba.onibus.infrastructure.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -64,5 +65,14 @@ public class GlobalExceptionHandler {
                 campos);
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(
+            DataIntegrityViolationException ex, HttpServletRequest request) {
+
+        return montarResposta(HttpStatus.CONFLICT,
+                "Operação não permitida: o registro está em uso ou viola uma restrição de dados.",
+                request);
     }
 }
