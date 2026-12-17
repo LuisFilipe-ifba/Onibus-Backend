@@ -1,0 +1,50 @@
+
+# Git
+.git
+.gitignore
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Gradle
+.gradle/
+build/
+
+# Logs
+*.log
+logs/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+Dockerfile*
+docker-compose*
+.docker/
+
+# Arquivos de ambiente e configurações sensíveis
+.env
+.env.*
+!.env.example
+
+# Temporários
+tmp/
+temp/
+*.tmp
+*.swp
+
+# Documentação
+README.md

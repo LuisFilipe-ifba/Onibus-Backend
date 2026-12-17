@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -74,5 +75,12 @@ public class GlobalExceptionHandler {
         return montarResposta(HttpStatus.CONFLICT,
                 "Operação não permitida: o registro está em uso ou viola uma restrição de dados.",
                 request);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleBadCredentials( // captura exceções de credenciais inválidas, como falha na autenticação do usuário
+            BadCredentialsException ex, HttpServletRequest request) {
+
+        return montarResposta(HttpStatus.UNAUTHORIZED, ex.getMessage(), request);
     }
 }

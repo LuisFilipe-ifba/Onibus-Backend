@@ -6,6 +6,7 @@ import com.br.ifba.onibus.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,13 +17,19 @@ import java.util.List;
 public class UsuarioService implements UsuarioServiceInterface {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
     public Usuario cadastrarUsuario(Usuario usuario) {
-        if(usuarioRepository.existsByEmail(usuario.getEmail())) {
-            throw new BusinessException("Já existe um usuário com o email: " + usuario.getEmail());
+        String email = usuario.getEmail().trim().toLowerCase();
+
+        if (usuarioRepository.existsByEmail(email)) {
+            throw new BusinessException("Já existe um usuário com o e-mail " + email);
         }
+
+        usuario.setEmail(email);
+        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
         return usuarioRepository.save(usuario);
     }
 
