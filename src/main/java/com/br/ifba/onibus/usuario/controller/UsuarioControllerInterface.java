@@ -1,5 +1,6 @@
 package com.br.ifba.onibus.usuario.controller;
 
+import com.br.ifba.onibus.usuario.dto.UsuarioPerfilDto;
 import com.br.ifba.onibus.usuario.dto.UsuarioRequestDto;
 import com.br.ifba.onibus.usuario.dto.UsuarioResponseDto;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -13,7 +14,7 @@ public interface UsuarioControllerInterface {
 
     ResponseEntity<Page<UsuarioResponseDto>> listarUsuario(Pageable pageable, String nome);
 
-    ResponseEntity<UsuarioResponseDto> meuPerfil(Jwt jwt);
+    ResponseEntity<UsuarioPerfilDto> meuPerfil(Jwt jwt);
 
     ResponseEntity<Void> deletarUsuario(Long id);
 

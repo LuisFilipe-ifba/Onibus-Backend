@@ -1,6 +1,7 @@
 package com.br.ifba.onibus.usuario.controller;
 
 import com.br.ifba.onibus.infrastructure.mapper.ObjectMapperUtil;
+import com.br.ifba.onibus.usuario.dto.UsuarioPerfilDto;
 import com.br.ifba.onibus.usuario.dto.UsuarioRequestDto;
 import com.br.ifba.onibus.usuario.dto.UsuarioResponseDto;
 import com.br.ifba.onibus.usuario.model.Usuario;
@@ -50,7 +51,7 @@ public class UsuarioController implements UsuarioControllerInterface {
 
     @Override
     @GetMapping("/me")
-    public ResponseEntity<UsuarioResponseDto> meuPerfil(
+    public ResponseEntity<UsuarioPerfilDto> meuPerfil(
             @AuthenticationPrincipal Jwt jwt) {
         Long usuarioId;
         try {
@@ -60,7 +61,7 @@ public class UsuarioController implements UsuarioControllerInterface {
         }
 
         Usuario usuario = usuarioService.buscarPorId(usuarioId);
-        return ResponseEntity.ok(mapper.map(usuario, UsuarioResponseDto.class));
+        return ResponseEntity.ok(mapper.map(usuario, UsuarioPerfilDto.class));
     }
 
     @Override
