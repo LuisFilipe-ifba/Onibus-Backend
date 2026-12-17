@@ -40,6 +40,19 @@ public class UsuarioService implements UsuarioServiceInterface {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public Page<Usuario> buscarPorNome(String nome, Pageable pageable) {
+        return usuarioRepository.findByNomeContainingIgnoreCase(nome.trim(), pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Usuario buscarPorId(Long id) {
+        return usuarioRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Usuário não encontrado com id: " + id));
+    }
+
+    @Override
     @Transactional
     public void deletarUsuario(Long id) {
         if (!usuarioRepository.existsById(id)) {

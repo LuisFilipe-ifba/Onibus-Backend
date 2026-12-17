@@ -12,6 +12,10 @@ public interface UsuarioServiceInterface {
 
     Page<Usuario> listarUsuario(Pageable pageable);
 
+    Page<Usuario> buscarPorNome(String nome, Pageable pageable);
+
+    Usuario buscarPorId(Long id);
+
     void deletarUsuario(Long id);
 
     Usuario editarUsuario(Long id, Usuario dados);

@@ -54,6 +54,9 @@ public class SecurityConfig {
                                 "/viagens/*/iniciar", "/viagens/*/concluir", "/viagens/*/cancelar")
                         .hasAnyRole("MOTORISTA", "ADMIN")
 
+                        // perfil próprio: qualquer usuário autenticado
+                        .requestMatchers(HttpMethod.GET, "/usuarios/me").authenticated()
+
                         // gestão de usuários: só admin
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")
 

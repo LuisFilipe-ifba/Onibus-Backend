@@ -12,9 +12,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 @RestController
 @RequestMapping("/usuarios")
@@ -34,11 +35,32 @@ public class UsuarioController implements UsuarioControllerInterface {
 
     @Override
     @GetMapping
-    public ResponseEntity<Page<UsuarioResponseDto>> listarUsuario(@PageableDefault(size = 5, sort = "nome") Pageable pageable) {
-        Page<UsuarioResponseDto> pagina = usuarioService.listarUsuario(pageable)
+    public ResponseEntity<Page<UsuarioResponseDto>> listarUsuario(
+            @PageableDefault(size = 5, sort = "nome") Pageable pageable,
+            @RequestParam(required = false) String nome) {
+        Page<Usuario> usuarios = nome == null || nome.isBlank()
+                ? usuarioService.listarUsuario(pageable)
+                : usuarioService.buscarPorNome(nome, pageable);
+
+        Page<UsuarioResponseDto> pagina = usuarios
                 .map(usuario -> mapper.map(usuario, UsuarioResponseDto.class));
 
         return ResponseEntity.ok(pagina);
+    }
+
+    @Override
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioResponseDto> meuPerfil(
+            @AuthenticationPrincipal Jwt jwt) {
+        Long usuarioId;
+        try {
+            usuarioId = Long.valueOf(jwt.getSubject());
+        } catch (NumberFormatException | NullPointerException ex) {
+            throw new BadCredentialsException("Token inválido.");
+        }
+
+        Usuario usuario = usuarioService.buscarPorId(usuarioId);
+        return ResponseEntity.ok(mapper.map(usuario, UsuarioResponseDto.class));
     }
 
     @Override
