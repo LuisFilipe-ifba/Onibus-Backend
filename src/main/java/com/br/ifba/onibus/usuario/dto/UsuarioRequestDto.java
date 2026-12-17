@@ -36,6 +36,10 @@ public class UsuarioRequestDto {
     @Pattern(regexp = "\\d{11}", message = "O CPF deve conter exatamente 11 números!")
     private String cpf;
 
+    @JsonProperty("telefone")
+    @Pattern(regexp = "\\d{10,11}", message = "O telefone deve conter entre 10 e 11 números!")
+    private String telefone;
+
     @JsonProperty("tipoUsuario")
     @NotNull(message = "O tipo de usuário é obrigatório!")
     private TipoUsuario tipoUsuario;

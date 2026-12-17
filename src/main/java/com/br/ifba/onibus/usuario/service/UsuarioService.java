@@ -20,6 +20,9 @@ public class UsuarioService implements UsuarioServiceInterface {
     @Override
     @Transactional
     public Usuario cadastrarUsuario(Usuario usuario) {
+        if(usuarioRepository.existsByEmail(usuario.getEmail())) {
+            throw new BusinessException("Já existe um usuário com o email: " + usuario.getEmail());
+        }
         return usuarioRepository.save(usuario);
     }
 

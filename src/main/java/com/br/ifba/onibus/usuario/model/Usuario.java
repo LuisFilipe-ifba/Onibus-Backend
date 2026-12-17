@@ -25,6 +25,9 @@ public class Usuario extends PersistenceEntity {
     @Column(nullable = false)
     private String cpf;
 
+    @Column(nullable = false)
+    private String telefone;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_usuario", nullable = false)
     private TipoUsuario tipoUsuario;
